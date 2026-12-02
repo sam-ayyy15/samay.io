@@ -65,6 +65,11 @@ const Navbar = () => {
             </a>
           </li>
           <li className="nav-optional">
+            <a data-href="#experience" href="#experience">
+              <HoverLinks text="EXPERIENCE" />
+            </a>
+          </li>
+          <li className="nav-optional">
             <a data-href="#research" href="#research">
               <HoverLinks text="RESEARCH" />
             </a>

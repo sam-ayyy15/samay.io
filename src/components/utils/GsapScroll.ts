@@ -47,6 +47,19 @@ function setupMaterials(character: THREE.Object3D) {
   });
 }
 
+/** Undo the character's scroll timelines (used when the 3D model is removed,
+ *  e.g. the window is resized down to the mobile layout). */
+export function killCharTimelines() {
+  killTimelines(charTimelines);
+  charTimelines = [];
+  // progress(0) leaves the timelines' start values inline (e.g. the What I Do
+  // cards at display:none); drop them so the mobile CSS applies cleanly.
+  gsap.set(
+    [".landing-container", ".about-me", ".about-section", ".what-box-in", ".whatIDO"],
+    { clearProps: "transform,opacity,display" }
+  );
+}
+
 export function setCharTimeline(
   character: THREE.Object3D<THREE.Object3DEventMap> | null,
   camera: THREE.PerspectiveCamera
@@ -102,10 +115,14 @@ export function setCharTimeline(
         )
         .to(".about-section", { y: "30%", duration: 6 }, 0)
         .to(".about-section", { opacity: 0, delay: 3, duration: 2 }, 0)
+        .to(".character-model", { x: "-12%", delay: 2, duration: 5 }, 0)
+        // Only the head's hover target takes pointer events (the full-width
+        // canvas layer is click-through so the hero buttons work); turn it off
+        // once the character moves aside for the About section.
         .fromTo(
-          ".character-model",
-          { pointerEvents: "inherit" },
-          { pointerEvents: "none", x: "-12%", delay: 2, duration: 5 },
+          ".character-hover",
+          { pointerEvents: "auto" },
+          { pointerEvents: "none", delay: 2, duration: 5 },
           0
         )
         .to(character.rotation, { y: 0.92, x: 0.12, delay: 3, duration: 3 }, 0)

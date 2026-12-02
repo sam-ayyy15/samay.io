@@ -534,3 +534,52 @@
 .carousel-details h4 {
   overflow-wrap: anywhere;
 }
+
+/* ── Key decisions + repo link ── */
+.carousel-decisions {
+  margin-top: 12px;
+}
+
+.carousel-decisions ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  color: var(--mutedColor);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.carousel-decisions li + li {
+  margin-top: 4px;
+}
+
+.carousel-decisions li::marker {
+  color: var(--accentColor);
+}
+
+.carousel-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.carousel-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--accentColor);
+  color: var(--accentColor);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s;
+}
+
+.carousel-links a:hover,
+.carousel-links a:focus-visible {
+  background: var(--accentColor);
+  color: #fff;
+}

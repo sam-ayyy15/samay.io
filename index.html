@@ -6,8 +6,27 @@
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#D2042D" />
-  <meta name="description" content="Samay Shetty — Data Engineer & Data Analyst portfolio." />
-  <title>Samay Shetty - Data Professional</title>
+  <title>Samay Shetty — Data Engineer</title>
+  <meta name="description"
+    content="Samay Shetty, Data Engineer. Batch and streaming pipelines with PySpark, Airflow and Kafka. Projects with code, a Data Engineer internship and two IEEE papers." />
+  <link rel="canonical" href="https://samio-three.vercel.app/" />
+
+  <!-- Link previews (LinkedIn, WhatsApp, Slack, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Samay Shetty" />
+  <meta property="og:title" content="Samay Shetty — Data Engineer" />
+  <meta property="og:description"
+    content="Batch and streaming pipelines with PySpark, Airflow and Kafka. Projects with code, architecture diagrams and the design decisions behind them." />
+  <meta property="og:url" content="https://samio-three.vercel.app/" />
+  <meta property="og:image" content="https://samio-three.vercel.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Samay Shetty, Data Engineer" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Samay Shetty — Data Engineer" />
+  <meta name="twitter:description"
+    content="Batch and streaming pipelines with PySpark, Airflow and Kafka." />
+  <meta name="twitter:image" content="https://samio-three.vercel.app/og-image.png" />
 
   <!-- Fonts: connect early, load non-blocking (was a render-blocking CSS @import) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,10 +34,11 @@
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Syne:wght@400..800&display=swap" />
 
-  <!-- Start downloading the 3D character immediately instead of after the JS bundle parses -->
-  <link rel="preload" href="/models/character.enc?v=3" as="fetch" crossorigin="anonymous" />
-  <link rel="preload" href="/models/char_enviorment.hdr?v=2" as="fetch" crossorigin="anonymous" />
-  <link rel="preload" href="/draco/draco_decoder.wasm" as="fetch" crossorigin="anonymous" />
+  <!-- Start downloading the 3D character immediately instead of after the JS bundle parses.
+       Desktop only: phones and tablets get a text-first hero without the model. -->
+  <link rel="preload" href="/models/character.enc?v=3" as="fetch" media="(min-width: 1025px)" crossorigin="anonymous" />
+  <link rel="preload" href="/models/char_enviorment.hdr?v=2" as="fetch" media="(min-width: 1025px)" crossorigin="anonymous" />
+  <link rel="preload" href="/draco/draco_decoder.wasm" as="fetch" media="(min-width: 1025px)" crossorigin="anonymous" />
 </head>
 
 <body>

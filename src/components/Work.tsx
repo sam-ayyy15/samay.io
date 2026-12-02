@@ -2,7 +2,8 @@ import { useState, useCallback, useRef } from "react";
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
 import PipelineDiagram, { Diagram } from "./PipelineDiagram";
-import { MdArrowBack, MdArrowForward } from "react-icons/md";
+import { MdArrowBack, MdArrowForward, MdArrowOutward, MdPlayCircleOutline } from "react-icons/md";
+import { FaGithub } from "react-icons/fa6";
 
 type Project = {
   title: string;
@@ -11,41 +12,62 @@ type Project = {
   summary: string;
   tools: string;
   metrics: string[];
+  /** Three design choices an interviewer is likely to ask about. */
+  decisions: string[];
+  repo: string;
+  /** Optional walkthrough video (e.g. a Loom link). */
+  video?: string;
   image?: string;
   diagram?: Diagram;
 };
 
+// Numbers here are only ones the linked repo can reproduce (test runs,
+// seeded replays, the QA log). No throughput or latency claims that were
+// never load-tested.
 const projects: Project[] = [
   {
     title: "Inventory Synchronization Engine",
     category: "Real-time Streaming",
     year: "2026",
     summary:
-      "Sub-2-second streaming pipeline with Avro schema validation, Great Expectations quality gates and Redis idempotency for exactly-once semantics. Three-tier storage, orchestrated by Airflow, backed by 58 automated CI tests.",
-    tools: "Redpanda, PySpark, PostgreSQL, Redis, Airflow, dbt, Docker",
-    metrics: ["50K+ events/sec", "< 2s latency", "58 CI tests"],
+      "Streams warehouse and order events from Redpanda through a validator (Avro schema, Great Expectations rules, Redis idempotency keys) into Spark Structured Streaming, then tiers state across Postgres, DuckDB and Parquet. Hardened with a 10-scenario failure-injection pass against the running system.",
+    tools: "Redpanda, PySpark, Redis, PostgreSQL, DuckDB, MinIO, Airflow, dbt, Docker",
+    metrics: ["55 tests in CI", "10 failure scenarios", "567/567 events, 0 dup"],
+    decisions: [
+      "Dedup with Redis keys before Spark, plus upserts at every sink, so replays and task retries never double-count",
+      "2-minute watermark on the anomaly window: tolerates late events without unbounded state",
+      "Invalid events go to a dead-letter topic instead of crashing the stream",
+    ],
+    repo: "https://github.com/sam-ayyy15/realtime-inventory-sync-engine",
     diagram: {
-      caption: "Redpanda to PySpark Structured Streaming to anomaly detection to tiered PostgreSQL, DuckDB and S3 storage",
+      caption:
+        "Redpanda to a validator (Avro, Great Expectations, Redis) to PySpark Structured Streaming, with a dead-letter topic, writing to hot Postgres, warm DuckDB and cold Parquet",
       nodes: [
-        { id: "src", x: 20, y: 70, label: "Redpanda", sub: "Kafka · Avro" },
-        { id: "redis", x: 20, y: 270, label: "Redis", sub: "idempotency" },
-        { id: "spark", x: 215, y: 170, label: "PySpark", sub: "Structured Streaming", accent: true },
-        { id: "rules", x: 410, y: 170, label: "Anomaly rules", sub: "Great Expectations" },
-        { id: "pg", x: 600, y: 50, label: "PostgreSQL", sub: "hot" },
-        { id: "duck", x: 600, y: 170, label: "DuckDB", sub: "warm" },
-        { id: "s3", x: 600, y: 290, label: "S3 Parquet", sub: "cold" },
+        { id: "src", x: 20, y: 150, label: "Redpanda", sub: "Kafka API" },
+        { id: "val", x: 215, y: 150, label: "Validator", sub: "Avro · GE · Redis" },
+        { id: "spark", x: 410, y: 90, label: "PySpark", sub: "Structured Streaming", accent: true },
+        { id: "dlq", x: 410, y: 270, label: "Dead-letter", sub: "invalid events" },
+        { id: "pg", x: 600, y: 30, label: "PostgreSQL", sub: "hot · 7 days" },
+        { id: "duck", x: 600, y: 150, label: "DuckDB", sub: "warm · 30 days" },
+        { id: "cold", x: 600, y: 270, label: "Parquet", sub: "cold · MinIO" },
       ],
-      edges: [["src", "spark"], ["redis", "spark"], ["spark", "rules"], ["rules", "pg"], ["rules", "duck"], ["rules", "s3"]],
+      edges: [["src", "val"], ["val", "spark"], ["val", "dlq"], ["spark", "pg"], ["spark", "duck"], ["spark", "cold"]],
     },
   },
   {
     title: "Real-Time Flight Data ETL",
-    category: "Data Engineering",
+    category: "Batch ETL",
     year: "2026",
     summary:
-      "Live ADS-B aircraft data from the OpenSky API every 15 minutes through a Bronze → Silver → Gold medallion flow, with automated retries, graceful handling of malformed responses and a serverless DuckDB warehouse.",
-    tools: "Apache Airflow, Docker, Python, DuckDB",
-    metrics: ["6,500+ records/batch", "100+ countries", "15-min cadence"],
+      "Pulls live ADS-B aircraft positions from the OpenSky API every 15 minutes through a Bronze → Silver → Gold medallion flow and lands country-level KPIs in DuckDB. Each layer writes its own timestamped file, so any stage can be re-run from history.",
+    tools: "Apache Airflow, Docker, Python, pandas, DuckDB",
+    metrics: ["15-min schedule", "4-task Airflow DAG", "Replayable layers"],
+    decisions: [
+      "Bronze stores the raw API response untouched, so bugs downstream can be replayed without re-fetching",
+      "Rows missing a callsign or country are dropped, not default-filled, to keep KPI counts honest",
+      "An empty or failed API response logs a warning instead of failing the DAG",
+    ],
+    repo: "https://github.com/sam-ayyy15/realtime-flight-data-pipeline",
     diagram: {
       caption: "OpenSky API to Airflow to Bronze, Silver and Gold layers to DuckDB",
       nodes: [
@@ -60,23 +82,44 @@ const projects: Project[] = [
     },
   },
   {
-    title: "Medallion Lakehouse",
+    title: "ERP + CRM Data Warehouse",
     category: "Data Warehousing",
     year: "2026",
     summary:
-      "Production Medallion architecture on Databricks unifying 6+ ERP/CRM sources from two merged companies, with Silver-layer cleansing, hash-based surrogate keys and a star-schema warehouse feeding Sales BI 360 dashboards.",
-    tools: "Databricks, PySpark, AWS S3, Delta Tables, SQL Server",
-    metrics: ["500K+ rows/day", "99.1% reliability", "−45% query time"],
-    image: "/images/data_architecture.webp",
+      "SQL Server warehouse that merges six CSV extracts from two source systems (ERP and CRM) through Bronze, Silver and Gold layers into a star schema for sales reporting, with a data catalog and naming conventions documented alongside.",
+    tools: "SQL Server, T-SQL, stored procedures, dimensional modeling, draw.io",
+    metrics: ["2 source systems", "6 source tables", "Star schema"],
+    decisions: [
+      "Silver keeps only the latest record per customer and normalises codes (gender, marital status, country)",
+      "Invalid sales and price values are recomputed from quantity × price instead of being dropped",
+      "Gold is a set of views with surrogate keys, so the star schema always reflects the latest Silver load",
+    ],
+    repo: "https://github.com/sam-ayyy15/Data_Warehouse_Prototype",
+    diagram: {
+      caption: "ERP and CRM CSV extracts to Bronze, Silver and Gold star schema in SQL Server",
+      nodes: [
+        { id: "erp", x: 20, y: 90, label: "ERP", sub: "3 CSV extracts" },
+        { id: "crm", x: 20, y: 250, label: "CRM", sub: "3 CSV extracts" },
+        { id: "b", x: 215, y: 170, label: "Bronze", sub: "raw tables" },
+        { id: "s", x: 410, y: 170, label: "Silver", sub: "cleansed", accent: true },
+        { id: "g", x: 600, y: 170, label: "Gold", sub: "fact + dimensions" },
+      ],
+      edges: [["erp", "b"], ["crm", "b"], ["b", "s"], ["s", "g"]],
+    },
   },
   {
     title: "Sales Analytics Dashboard",
-    category: "Analytics & BI",
+    category: "Supporting · Analytics & BI",
     year: "2024",
     summary:
-      "Interactive Power BI dashboard on a PostgreSQL backend tracking revenue, churn, conversion and regional performance, with DAX-driven automated refresh enabling self-service BI.",
-    tools: "Power BI, PostgreSQL, DAX, KPI Reporting",
-    metrics: ["10+ KPIs", "−70% manual reporting"],
+      "Power BI dashboard over a PostgreSQL backend for a quick-commerce sales dataset: revenue, product, customer and transaction views, with the SQL analysis behind each page in the repo.",
+    tools: "Power BI, PostgreSQL, SQL, DAX",
+    metrics: ["5 report pages", "SQL + .pbix in repo"],
+    decisions: [
+      "Cleaning and aggregation done in SQL, so the dashboard only visualises",
+      "One page per question: sales, products, customers, transactions",
+    ],
+    repo: "https://github.com/sam-ayyy15/zepto-SQL-data-analysis-project",
     image: "/images/zepto.webp",
   },
 ];
@@ -168,9 +211,39 @@ const Work = () => {
                             <span key={m}>{m}</span>
                           ))}
                         </div>
+                        <div className="carousel-decisions">
+                          <span className="tools-label">Key decisions</span>
+                          <ul>
+                            {project.decisions.map((d) => (
+                              <li key={d}>{d}</li>
+                            ))}
+                          </ul>
+                        </div>
                         <div className="carousel-tools">
                           <span className="tools-label">Stack</span>
                           <p>{project.tools}</p>
+                        </div>
+                        <div className="carousel-links">
+                          <a
+                            href={project.repo}
+                            target="_blank"
+                            rel="noreferrer"
+                            data-cursor="disable"
+                            tabIndex={index === currentIndex ? 0 : -1}
+                          >
+                            <FaGithub /> View code <MdArrowOutward />
+                          </a>
+                          {project.video && (
+                            <a
+                              href={project.video}
+                              target="_blank"
+                              rel="noreferrer"
+                              data-cursor="disable"
+                              tabIndex={index === currentIndex ? 0 : -1}
+                            >
+                              <MdPlayCircleOutline /> Walkthrough
+                            </a>
+                          )}
                         </div>
                       </div>
                     </div>

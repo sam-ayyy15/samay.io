@@ -3,10 +3,9 @@ import { HiOutlineMapPin } from "react-icons/hi2";
 import "./styles/Contact.css";
 
 const socials = [
-  { name: "Github", href: "https://github.com/Sam-ayyy15" },
-  { name: "Linkedin", href: "https://www.linkedin.com/in/samayshetty" },
-  { name: "Twitter", href: "https://x.com/samay_x15" },
-  { name: "Instagram", href: "https://www.instagram.com/sam.ayyy15" },
+  { name: "GitHub", href: "https://github.com/sam-ayyy15" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/samayshetty" },
+  { name: "Resume", href: "/resume.pdf" },
 ];
 
 const Contact = () => {
@@ -32,10 +31,10 @@ const Contact = () => {
         </div>
         <div className="contact-flex" data-reveal>
           <div className="contact-box">
-            <h4>Phone</h4>
+            <h4>Email</h4>
             <p>
-              <a href="tel:+919987120987" data-cursor="disable">
-                +91 99871 20987
+              <a href="mailto:samayshetty1234@gmail.com" data-cursor="disable">
+                samayshetty1234@gmail.com
               </a>
             </p>
             <h4>Based in</h4>
@@ -44,7 +43,7 @@ const Contact = () => {
             </p>
           </div>
           <div className="contact-box">
-            <h4>Social</h4>
+            <h4>Links</h4>
             {socials.map((s) => (
               <a
                 key={s.name}

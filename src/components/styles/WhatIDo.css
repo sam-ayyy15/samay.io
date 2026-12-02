@@ -53,6 +53,13 @@
   display: none;
   color: var(--textColor);
 }
+/* Mobile/tablet has no 3D character, so nothing scroll-reveals the cards:
+   show them by default. Desktop still reveals them via GsapScroll. */
+@media screen and (max-width: 1024px) {
+  .what-box-in {
+    display: flex;
+  }
+}
 .what-content {
   width: 450px;
   height: 33%;

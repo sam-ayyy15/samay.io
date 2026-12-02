@@ -2,11 +2,12 @@ import "./styles/About.css";
 
 // Scannable highlights: recruiters skim, so the numbers get their own callouts
 // instead of being buried in a paragraph.
+// Only figures the linked repos (or transcripts) back up.
 const stats = [
-  { value: "500K+", label: "records processed a day" },
-  { value: "99%+", label: "pipeline reliability" },
-  { value: "<2s", label: "streaming latency" },
+  { value: "3", label: "end-to-end pipelines on GitHub" },
+  { value: "55", label: "automated tests in CI" },
   { value: "2", label: "IEEE publications" },
+  { value: "9.23", label: "CGPA, B.E. CSE" },
 ];
 
 const stack = ["Databricks", "PySpark", "Airflow", "Kafka / Redpanda", "AWS"];
@@ -22,10 +23,11 @@ const About = () => {
         </p>
 
         <p className="about-body">
-          Computer Science engineer and dual IEEE-published researcher. I design
-          Medallion and ETL/ELT architectures, from daily batch jobs to
-          real-time streaming, and I care about clean models, trustworthy data
-          and dashboards people actually use.
+          Computer Science engineer (B.E. 2022 – 2026) and Data Engineer intern. I build
+          batch and streaming pipelines, from 15-minute Airflow ETL to Kafka +
+          Spark streaming, and I care most about the unglamorous parts:
+          idempotency, data quality checks, and what happens when something
+          fails halfway through.
         </p>
 
         <ul className="about-stats">

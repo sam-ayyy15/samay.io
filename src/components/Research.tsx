@@ -7,12 +7,14 @@ const papers = [
     venue: "IEEE ICoICI-2025",
     year: "2025",
     title: "Model Management & Hyperparameter Optimization in Predictive Regression Pipelines",
+    doi: "10.1109/ICoICI65217.2025.11252973",
     tags: ["MLOps", "Regression", "Hyperparameter tuning"],
   },
   {
     venue: "IEEE CICN-2024",
     year: "2024",
     title: "Fortifying IoT Networks: A Blockchain-Based Communication Security Paradigm",
+    doi: "10.1109/CICN63059.2024.10847439",
     tags: ["IoT", "Blockchain", "Network security"],
   },
 ];
@@ -61,7 +63,8 @@ const Research = () => {
             <a
               className="paper-card"
               key={p.title}
-              href="https://ieeexplore.ieee.org/"
+              href={`https://doi.org/${p.doi}`}
+              aria-label={`Read “${p.title}” on IEEE Xplore (DOI ${p.doi})`}
               target="_blank"
               rel="noreferrer"
               data-reveal

@@ -20,6 +20,7 @@ import Research from "./Research";
 import setSplitText from "./utils/splitText";
 import { initReveal, initScrollProgress } from "./utils/reveal";
 import { useLoading } from "../context/LoadingProvider";
+import { killCharTimelines, setAllTimeline } from "./utils/GsapScroll";
 
 const TechStack = lazy(() => import("./TechStack"));
 
@@ -90,9 +91,27 @@ const DeferredTechStack = () => {
 
 const MainContainer = ({ children }: PropsWithChildren) => {
   const progressRef = useRef<HTMLDivElement>(null);
+  const { setLoading } = useLoading();
   const [isDesktopView, setIsDesktopView] = useState<boolean>(
     window.innerWidth > 1024
   );
+
+  // The 3D character only renders on desktop. Phones and tablets get a
+  // text-first hero, so nothing drives the loading screen or the scroll
+  // timelines that the character normally sets up: do it here instead.
+  useEffect(() => {
+    if (isDesktopView) return;
+    killCharTimelines();
+    setAllTimeline();
+    let cancelled = false;
+    (document.fonts?.ready ?? Promise.resolve()).then(() => {
+      if (!cancelled) setLoading(100);
+    });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isDesktopView]);
 
   useEffect(() => {
     let lastWidth = window.innerWidth;
@@ -136,12 +155,12 @@ const MainContainer = ({ children }: PropsWithChildren) => {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <div className="container-main">
-            <Landing>{!isDesktopView && children}</Landing>
+            <Landing />
             <About />
             <WhatIDo />
+            <Work />
             <Career />
             <Impact />
-            <Work />
             <Research />
             <DeferredTechStack />
             <Contact />

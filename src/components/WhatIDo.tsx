@@ -85,10 +85,10 @@ const WhatIDo = () => {
 
             <div className="what-content-in">
               <h3>DATA ENGINEER</h3>
-              <h4>Develop Scalable Data Pipelines</h4>
+              <h4>Batch & Streaming Pipelines</h4>
               <p>
-                Batch and real-time pipelines on a Medallion lakehouse — ingestion,
-                Silver-layer cleansing, Gold KPIs — orchestrated, tested and built to scale.
+                Ingestion, validation and Bronze → Silver → Gold modeling, orchestrated
+                with Airflow, made idempotent and covered by tests.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
@@ -123,11 +123,11 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>DATA ANALYSIS</h3>
-              <h4>BI, Modeling & Machine Learning</h4>
+              <h3>SUPPORTING</h3>
+              <h4>Modeling, BI & ML</h4>
               <p>
-                Star-schema warehouses, KPI dashboards and ML models — turning
-                millions of rows into decisions stakeholders trust.
+                Star schemas the pipelines feed, plus the dashboards and ML basics
+                that help me understand how the data gets used.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">

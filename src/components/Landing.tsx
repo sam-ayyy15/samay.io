@@ -1,7 +1,8 @@
-import { PropsWithChildren } from "react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import { TbNotes } from "react-icons/tb";
 import "./styles/Landing.css";
 
-const Landing = ({ children }: PropsWithChildren) => {
+const Landing = () => {
   return (
     <>
       <div className="landing-section" id="landingDiv">
@@ -16,17 +17,39 @@ const Landing = ({ children }: PropsWithChildren) => {
           </div>
           <div className="landing-info">
             <h3>A Data</h3>
-            <h2 className="landing-info-h2">
-              <div className="landing-h2-1">Engineer</div>
-              <div className="landing-h2-2">Analyst</div>
-            </h2>
-            <h2>
-              <div className="landing-h2-info">Analyst</div>
-              <div className="landing-h2-info-1">Scientist</div>
-            </h2>
+            <h2 className="landing-role">Engineer</h2>
+            <p className="landing-tagline">
+              Batch &amp; streaming pipelines · PySpark · Airflow · Kafka
+            </p>
+            <div className="landing-cta">
+              <a
+                className="landing-cta-primary"
+                href="/resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                data-cursor="disable"
+              >
+                <TbNotes /> Resume
+              </a>
+              <a
+                href="https://github.com/sam-ayyy15"
+                target="_blank"
+                rel="noreferrer"
+                data-cursor="disable"
+              >
+                <FaGithub /> GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/samayshetty"
+                target="_blank"
+                rel="noreferrer"
+                data-cursor="disable"
+              >
+                <FaLinkedinIn /> LinkedIn
+              </a>
+            </div>
           </div>
         </div>
-        {children}
       </div>
     </>
   );

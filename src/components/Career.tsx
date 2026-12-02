@@ -1,17 +1,19 @@
 import "./styles/Career.css";
 
+// Most relevant first. Ranges, not start years, so "B.E. 2022" doesn't read
+// oddly next to "graduating 2026".
 const timeline = [
   {
-    role: "Higher Secondary (HSC), Science",
-    place: "Vidyalankar Group of Educational Institutes, Mumbai",
-    year: "2020",
-    text: "Completed HSC in the Science stream with 82.17%.",
+    role: "Data Engineer Intern",
+    place: "Glowlogics Solutions Pvt Ltd, Bengaluru",
+    year: "Jan – May 2026",
+    text: "5-month internship. Built Medallion (Bronze/Silver/Gold) pipelines on Databricks with PySpark and Delta tables, consolidating ERP and CRM sources from two merged companies. Automated Silver-layer cleansing and upserts, and modeled a star schema for sales reporting.",
   },
   {
     role: "B.E. Computer Science & Engineering",
     place: "Alva's Institute of Engineering & Technology, Mangalore",
-    year: "2022",
-    text: "Graduating 2026 with a CGPA of 9.23 / 10. Two research papers published on IEEE Xplore (ICoICI-2025, CICN-2024) and a Top-5 finish at the HackToFuture 3.0 national hackathon.",
+    year: "2022 – 2026",
+    text: "CGPA 9.23 / 10. Two research papers published on IEEE Xplore (ICoICI-2025, CICN-2024) and a Top-5 finish at the HackToFuture 3.0 national hackathon.",
   },
   {
     role: "Google Data Analytics Professional Certificate",
@@ -20,10 +22,10 @@ const timeline = [
     text: "8-course program covering data cleaning, SQL, R, Tableau and visualization, with hands-on dashboards and case studies.",
   },
   {
-    role: "Data Engineer Intern",
-    place: "Glowlogics Solutions Pvt Ltd, Bengaluru",
-    year: "2026",
-    text: "Built a production Medallion pipeline on Databricks unifying 6+ ERP/CRM sources (500K+ records/day, 99.1% reliability, 85% fewer reporting inconsistencies). Automated Silver-layer cleansing and upserts, saving 8+ engineering hours a week, and modeled a 2M+ row star schema that cut query time ~45%.",
+    role: "Higher Secondary (HSC), Science",
+    place: "Vidyalankar Group of Educational Institutes, Mumbai",
+    year: "2018 – 2020",
+    text: "Completed HSC in the Science stream with 82.17%.",
   },
 ];
 

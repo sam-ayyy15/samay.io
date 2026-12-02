@@ -64,7 +64,9 @@
     font-size: 16px;
   }
 }
-@media only screen and (min-width: 900px) {
+/* With five nav links the centred email collides with them below ~1800px.
+   It's in the Contact section anyway, so only show it on very wide screens. */
+@media only screen and (min-width: 1800px) {
   .navbar-connect {
     display: block;
   }
@@ -74,7 +76,7 @@
     padding: 35px 0px;
   }
   .header ul {
-    column-gap: 80px;
+    column-gap: 56px;
     font-size: 16px;
   }
   .navbar-connect {

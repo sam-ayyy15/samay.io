@@ -60,12 +60,17 @@
   gap: 50px;
 }
 
+/* Year ranges ("2022 – 2026", "Jan – May 2026") instead of a single year:
+   smaller and kept on one line so the role column keeps its width. */
 .career-info h3 {
-  font-size: 48px;
+  font-size: 26px;
   margin: 0;
   font-weight: 800;
   color: var(--accentColor);
-  line-height: 45px;
+  line-height: 1.1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-align: right;
 }
 
 .career-info h4 {
@@ -162,7 +167,7 @@
   }
 
   .career-info h3 {
-    font-size: 40px;
+    font-size: 22px;
   }
 
   .career-info-box p {
@@ -209,6 +214,16 @@
   .career-container {
     width: calc(100% - 25px);
   }
+
+  /* Date range above the role on narrow screens (side by side it overflowed). */
+  .career-info-in {
+    flex-direction: column-reverse;
+    gap: 6px;
+  }
+
+  .career-info h3 {
+    text-align: left;
+  }
 }
 
 @media only screen and (max-width: 600px) {
@@ -224,11 +239,11 @@
   }
 
   .career-info-in {
-    gap: 0px;
+    gap: 6px;
   }
 
   .career-info h3 {
-    font-size: 33px;
+    font-size: 18px;
   }
 
   .career-info-in,
