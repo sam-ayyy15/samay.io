@@ -199,12 +199,8 @@ export function setAllTimeline() {
       { opacity: 1, duration: 0.1 },
       0
     )
-    .fromTo(
-      ".career-info-box",
-      { opacity: 0 },
-      { opacity: 1, stagger: 0.1, duration: 0.5 },
-      0
-    )
+    // (Entries animate in individually — see Career.tsx — instead of a
+    //  scrubbed group fade.)
     .fromTo(
       ".career-dot",
       { animationIterationCount: "infinite" },

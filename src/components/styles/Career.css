@@ -260,3 +260,102 @@
     justify-content: left;
   }
 }
+/* ── Per-entry markers + labels (animated in Career.tsx) ── */
+.career-info-box {
+  position: relative;
+}
+
+/* ring sitting on the centre line; fills + pulses once the entry is reached */
+.career-marker {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  border: 3px solid var(--accentColor);
+  background: var(--backgroundColor);
+  box-sizing: border-box;
+  z-index: 2;
+  transition: background-color 0.4s, box-shadow 0.4s;
+}
+
+.career-info-box.is-lit .career-marker {
+  background: var(--accentColor);
+  box-shadow: 0 0 0 6px var(--accentSoft);
+}
+
+.career-marker::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--accentColor);
+  opacity: 0;
+}
+
+.career-info-box.is-lit .career-marker::after {
+  animation: careerPing 1.6s var(--easeOut) 0.2s 2;
+}
+
+.career-info-box.is-latest.is-lit .career-marker::after {
+  animation-iteration-count: infinite;
+  animation-duration: 2.2s;
+}
+
+@keyframes careerPing {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.career-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--mutedColor);
+}
+
+.career-kind em {
+  font-style: normal;
+  letter-spacing: 1.5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accentColor);
+  color: #fff;
+}
+
+/* the year/range turns cherry when its entry lights up */
+.career-info h3 {
+  transition: color 0.4s;
+  color: var(--mutedColor);
+}
+
+.career-info-box.is-lit h3 {
+  color: var(--accentColor);
+}
+
+@media only screen and (max-width: 900px) {
+  /* timeline sits at the left edge on narrow screens */
+  .career-marker {
+    left: 0;
+    top: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-marker::after {
+    animation: none !important;
+  }
+}

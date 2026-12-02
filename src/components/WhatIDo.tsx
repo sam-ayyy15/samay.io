@@ -123,11 +123,12 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>SUPPORTING</h3>
-              <h4>Modeling, BI & ML</h4>
+              <h3>ANALYTICS TOOLKIT</h3>
+              <h4>Tools I use for data analytics</h4>
               <p>
-                Star schemas the pipelines feed, plus the dashboards and ML basics
-                that help me understand how the data gets used.
+                SQL, BI and Python tools I use to model, explore and present the
+                data my pipelines produce: star schemas, KPI dashboards and quick
+                ML experiments.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
