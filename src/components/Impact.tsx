@@ -1,29 +1,85 @@
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { MdArrowOutward } from "react-icons/md";
 import "./styles/Impact.css";
 
-gsap.registerPlugin(ScrollTrigger);
-
-type Stat = {
-  value: number;
-  decimals?: number;
-  prefix?: string;
-  suffix: string;
-  label: string;
-  note: string;
+type Breakdown = {
+  name: string;
+  tagline: string;
+  did: { lead: string; rest: string }[];
+  outcome: { value: string; label: string };
+  repo: string;
 };
 
-// Every number here can be reproduced from a public repo or checked on a
-// transcript / IEEE Xplore. No load-test or production figures that weren't
-// actually measured.
-const stats: Stat[] = [
-  { value: 55, suffix: "", label: "Automated tests", note: "Run in CI on every push · inventory sync engine" },
-  { value: 10, suffix: "", label: "Failure scenarios injected", note: "Hard kills, restarts, replays & clock skew on the live pipeline" },
-  { value: 0, suffix: "", label: "Lost or duplicated events", note: "567 / 567 events landed once in a seeded replay" },
-  { value: 15, suffix: " min", label: "Batch cadence", note: "Airflow ETL over live ADS-B flight data" },
-  { value: 2, suffix: "", label: "IEEE papers", note: "ICoICI-2025 · CICN-2024" },
-  { value: 9.23, decimals: 2, suffix: "", label: "CGPA", note: "B.E. Computer Science · 2022 – 2026" },
+// What I actually did on each project, in plain words. Every figure comes
+// from the linked repo (tests, QA log, DAG schedule, source tables).
+const projects: Breakdown[] = [
+  {
+    name: "Inventory Sync Engine",
+    tagline: "Real-time streaming · Redpanda → Spark → tiered storage",
+    did: [
+      {
+        lead: "Built the streaming path:",
+        rest: "warehouse and order events validated with Avro and Great Expectations, then processed in Spark Structured Streaming.",
+      },
+      {
+        lead: "Made it idempotent:",
+        rest: "Redis dedup keys plus upserts at every sink, so retries and replays never double-count.",
+      },
+      {
+        lead: "Broke it on purpose:",
+        rest: "10 failure scenarios (hard kills, restarts, clock skew) on the running system, then fixed the bugs they exposed.",
+      },
+    ],
+    outcome: { value: "55", label: "tests run in CI on every push" },
+    repo: "https://github.com/sam-ayyy15/realtime-inventory-sync-engine",
+  },
+  {
+    name: "Flight Data ETL",
+    tagline: "Batch ETL · OpenSky API → Airflow → DuckDB",
+    did: [
+      {
+        lead: "Scheduled the ingestion:",
+        rest: "a 4-task Airflow DAG pulls live ADS-B aircraft data from the OpenSky API.",
+      },
+      {
+        lead: "Layered Bronze → Silver → Gold:",
+        rest: "raw JSON is kept untouched, so any stage can be replayed without re-fetching.",
+      },
+      {
+        lead: "Kept the KPIs honest:",
+        rest: "incomplete rows are dropped, not default-filled, and a failed API call never fails the DAG.",
+      },
+    ],
+    outcome: { value: "15", label: "minutes between fresh batches, all in Docker" },
+    repo: "https://github.com/sam-ayyy15/realtime-flight-data-pipeline",
+  },
+  {
+    name: "ERP + CRM Warehouse",
+    tagline: "Data warehousing · two source systems → SQL Server star schema",
+    did: [
+      {
+        lead: "Integrated two systems:",
+        rest: "ERP and CRM CSV extracts loaded into Bronze tables with stored procedures.",
+      },
+      {
+        lead: "Cleansed in Silver:",
+        rest: "latest record per customer, normalised codes, and invalid sales recomputed from quantity × price.",
+      },
+      {
+        lead: "Modeled for reporting:",
+        rest: "a Gold star schema of fact and dimension views, with a documented data catalog.",
+      },
+    ],
+    outcome: { value: "6", label: "source tables merged into one star schema" },
+    repo: "https://github.com/sam-ayyy15/Data_Warehouse_Prototype",
+  },
+];
+
+const extras = [
+  "Data Engineer Intern · Glowlogics · Jan – May 2026",
+  "2 IEEE papers",
+  "CGPA 9.23",
+  "Top 5 · HackToFuture 3.0",
 ];
 
 const marqueeA = ["Databricks", "PySpark", "Apache Airflow", "Kafka", "Redpanda", "dbt", "Delta Lake", "AWS S3", "Docker"];
@@ -48,40 +104,13 @@ const Impact = () => {
   useEffect(() => {
     const root = ref.current;
     if (!root) return;
-
     // Pause the CSS marquee while off-screen (no wasted compositing)
     const io = new IntersectionObserver(
       ([e]) => root.classList.toggle("is-inview", e.isIntersecting),
       { rootMargin: "100px 0px" }
     );
     io.observe(root);
-
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const ctx = gsap.context(() => {
-      const nums = gsap.utils.toArray<HTMLElement>(".impact-num", root);
-      nums.forEach((el) => {
-        const target = Number(el.dataset.value);
-        const decimals = Number(el.dataset.decimals || 0);
-        const obj = { v: reduce ? target : 0 };
-        el.textContent = obj.v.toFixed(decimals);
-        if (reduce) return;
-        gsap.to(obj, {
-          v: target,
-          duration: 1.6,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 85%", once: true },
-          // textContent only — no layout-affecting properties
-          onUpdate: () => {
-            el.textContent = obj.v.toFixed(decimals);
-          },
-        });
-      });
-    }, root);
-
-    return () => {
-      io.disconnect();
-      ctx.revert();
-    };
+    return () => io.disconnect();
   }, []);
 
   return (
@@ -92,28 +121,52 @@ const Impact = () => {
       </div>
       <div className="impact-container section-container">
         <div className="impact-head" data-reveal>
-          <span className="impact-eyebrow">By the numbers</span>
+          <span className="impact-eyebrow">Project breakdown</span>
           <h2>
-            Tested, not <span>estimated.</span>
+            What I built, <span>and how.</span>
           </h2>
         </div>
-        <div className="impact-grid">
-          {stats.map((s) => (
-            <div className="impact-card" key={s.label} data-reveal>
-              <div className="impact-value">
-                {s.prefix && <span className="impact-affix">{s.prefix}</span>}
-                <span
-                  className="impact-num"
-                  data-value={s.value}
-                  data-decimals={s.decimals ?? 0}
-                >
-                  {s.value}
-                </span>
-                <span className="impact-affix">{s.suffix}</span>
+
+        <div className="impact-list">
+          {projects.map((p, i) => (
+            <article className="impact-row" key={p.name} data-reveal>
+              <div className="impact-row-title">
+                <span className="impact-index">0{i + 1}</span>
+                <h3>{p.name}</h3>
+                <p>{p.tagline}</p>
               </div>
-              <h4>{s.label}</h4>
-              <p>{s.note}</p>
-            </div>
+
+              <ul className="impact-did">
+                {p.did.map((d) => (
+                  <li key={d.lead}>
+                    <strong>{d.lead}</strong> {d.rest}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="impact-outcome">
+                <span className="impact-outcome-value">{p.outcome.value}</span>
+                <span className="impact-outcome-label">{p.outcome.label}</span>
+                <a
+                  href={p.repo}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-cursor="disable"
+                  className="impact-repo"
+                >
+                  View code <MdArrowOutward />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="impact-extras" data-reveal>
+          <span className="impact-extras-label">Also</span>
+          {extras.map((e) => (
+            <span className="impact-pill" key={e}>
+              {e}
+            </span>
           ))}
         </div>
       </div>
