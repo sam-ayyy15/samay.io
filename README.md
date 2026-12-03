@@ -6,7 +6,7 @@ Personal portfolio of **Samay Shetty, Data Engineer**: https://samio-three.verce
 
 | Project | Repo |
 |---|---|
-| Inventory Synchronization Engine (Redpanda → Spark Structured Streaming → tiered storage) | [realtime-inventory-sync-engine](https://github.com/sam-ayyy15/realtime-inventory-sync-engine) |
+| Inventory Synchronization Engine (Redpanda → Spark Structured Streaming → Postgres → FastAPI) | [realtime-inventory-sync-engine](https://github.com/sam-ayyy15/realtime-inventory-sync-engine) |
 | Real-Time Flight Data ETL (OpenSky → Airflow → Bronze/Silver/Gold → DuckDB) | [realtime-flight-data-pipeline](https://github.com/sam-ayyy15/realtime-flight-data-pipeline) |
 | ERP + CRM Data Warehouse (SQL Server, star schema) | [Data_Warehouse_Prototype](https://github.com/sam-ayyy15/Data_Warehouse_Prototype) |
 

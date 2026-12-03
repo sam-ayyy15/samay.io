@@ -11,26 +11,26 @@ type Breakdown = {
 };
 
 // What I actually did on each project, in plain words. Every figure comes
-// from the linked repo (tests, QA log, DAG schedule, source tables).
+// from the linked repo (run report, tests, DAG schedule, source tables).
 const projects: Breakdown[] = [
   {
     name: "Inventory Sync Engine",
-    tagline: "Real-time streaming · Redpanda → Spark → tiered storage",
+    tagline: "Real-time streaming · Redpanda → Spark → Postgres → FastAPI",
     did: [
       {
-        lead: "Built the streaming path:",
-        rest: "warehouse and order events validated with Avro and Great Expectations, then processed in Spark Structured Streaming.",
+        lead: "Replayed a real trading day:",
+        rest: "1,618 order lines from a UK online retailer, plus 30 injected faults, through Redpanda, a validator and Spark Structured Streaming.",
       },
       {
-        lead: "Made it idempotent:",
-        rest: "Redis dedup keys plus upserts at every sink, so retries and replays never double-count.",
+        lead: "Proved every result:",
+        rest: "1,612 events stored exactly once, 20 duplicates dropped, 12 bad events dead-lettered, all 11 unfulfilled orders flagged.",
       },
       {
         lead: "Broke it on purpose:",
-        rest: "10 failure scenarios (hard kills, restarts, clock skew) on the running system, then fixed the bugs they exposed.",
+        rest: "kill -9 on Spark, Postgres restarts, poison messages, future timestamps. Each exposed a real bug, now fixed.",
       },
     ],
-    outcome: { value: "55", label: "tests run in CI on every push" },
+    outcome: { value: "10/10", label: "correctness checks pass on every run" },
     repo: "https://github.com/sam-ayyy15/realtime-inventory-sync-engine",
   },
   {
@@ -83,7 +83,7 @@ const extras = [
 ];
 
 const marqueeA = ["Databricks", "PySpark", "Apache Airflow", "Kafka", "Redpanda", "dbt", "Delta Lake", "AWS S3", "Docker"];
-const marqueeB = ["PostgreSQL", "SQL Server", "DuckDB", "Redis", "Power BI", "DAX", "Pandas", "scikit-learn", "Great Expectations"];
+const marqueeB = ["PostgreSQL", "SQL Server", "DuckDB", "Redis", "Power BI", "DAX", "Pandas", "scikit-learn", "FastAPI"];
 
 const Row = ({ items, reverse }: { items: string[]; reverse?: boolean }) => (
   <div className={`impact-marquee-row ${reverse ? "is-reverse" : ""}`} aria-hidden="true">

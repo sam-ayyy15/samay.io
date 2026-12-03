@@ -5,7 +5,7 @@ import "./styles/About.css";
 // Only figures the linked repos (or transcripts) back up.
 const stats = [
   { value: "3", label: "end-to-end pipelines on GitHub" },
-  { value: "55", label: "automated tests in CI" },
+  { value: "65", label: "automated tests in CI" },
   { value: "2", label: "IEEE publications" },
   { value: "9.23", label: "CGPA, B.E. CSE" },
 ];
