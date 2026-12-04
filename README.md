@@ -1,6 +1,6 @@
 # samay.io
 
-Personal portfolio of **Samay Shetty, Data Engineer**: https://samio-three.vercel.app
+Personal portfolio of **Samay Shetty, Data Engineer**: https://samayshetty.in
 
 ## Projects featured
 
