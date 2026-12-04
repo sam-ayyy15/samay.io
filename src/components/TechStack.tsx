@@ -13,43 +13,28 @@ import {
 } from "@react-three/rapier";
 
 const textureLoader = new THREE.TextureLoader();
+// Every ball is white with the tool's logo, drawn twice so it shows from
+// both sides of the sphere. Logos: Devicon (MIT), Simple Icons (CC0) and
+// the Delta Lake project's own SVG, composed onto 1404x966 white textures.
 const imageUrls = [
   "/images/python.webp",
   "/images/power_bi.webp",
   "/images/mysql.webp",
+  "/images/stack/spark.webp",
+  "/images/stack/airflow.webp",
+  "/images/stack/kafka.webp",
+  "/images/stack/databricks.webp",
+  "/images/stack/docker.webp",
+  "/images/stack/postgres.webp",
+  "/images/stack/duckdb.webp",
+  "/images/stack/sqlserver.webp",
+  "/images/stack/redis.webp",
+  "/images/stack/fastapi.webp",
+  "/images/stack/pandas.webp",
+  "/images/stack/deltalake.webp",
 ];
 
-// Tools from the resume without a logo asset: drawn once into a canvas
-// (no network requests), in the cherry / porcelain palette.
-const labelTools = [
-  "PySpark", "Airflow", "Kafka", "Databricks", "Docker",
-  "Postgres", "DuckDB", "SQL", "Redis", "FastAPI", "Pandas", "Delta Lake",
-];
-function makeLabelTexture(text: string, cherry: boolean) {
-  const c = document.createElement("canvas");
-  c.width = 512;
-  c.height = 256;
-  const g = c.getContext("2d")!;
-  g.fillStyle = cherry ? "#D2042D" : "#FBF6F4";
-  g.fillRect(0, 0, 512, 256);
-  g.fillStyle = cherry ? "#FFFFFF" : "#D2042D";
-  g.textAlign = "center";
-  g.textBaseline = "middle";
-  const size = text.length > 7 ? 34 : 44;
-  g.font = `800 ${size}px Syne, Manrope, sans-serif`;
-  // drawn twice around the sphere so a label is visible from both sides
-  g.fillText(text, 128, 128);
-  g.fillText(text, 384, 128);
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  return tex;
-}
-
-const textures = [
-  ...imageUrls.map((url) => textureLoader.load(url)),
-  ...labelTools.map((t, i) => makeLabelTexture(t, i % 2 === 0)),
-];
+const textures = imageUrls.map((url) => textureLoader.load(url));
 
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
 
