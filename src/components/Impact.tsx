@@ -10,67 +10,67 @@ type Breakdown = {
   repo: string;
 };
 
-// What I actually did on each project, in plain words. Every figure comes
-// from the linked repo (run report, tests, DAG schedule, source tables).
+// Each row: the problem, what I built, and one thing that went wrong or
+// that I'd change. Every figure comes from the linked repo.
 const projects: Breakdown[] = [
   {
     name: "Inventory Sync Engine",
-    tagline: "Real-time streaming · Redpanda → Spark → Postgres → FastAPI",
+    tagline: "Kafka · Spark Structured Streaming · Postgres · FastAPI",
     did: [
       {
-        lead: "Replayed a real trading day:",
-        rest: "1,618 order lines from a UK online retailer, plus 30 injected faults, through Redpanda, a validator and Spark Structured Streaming.",
+        lead: "The problem.",
+        rest: "An online shop's stock count has to stay right even when orders arrive twice, late or malformed.",
       },
       {
-        lead: "Proved every result:",
-        rest: "1,612 events stored exactly once, 20 duplicates dropped, 12 bad events dead-lettered, all 11 unfulfilled orders flagged.",
+        lead: "What I built.",
+        rest: "A streaming pipeline that replays a real day of UK retail orders. Before each run I write down what should happen, and a report compares that with what actually happened.",
       },
       {
-        lead: "Broke it on purpose:",
-        rest: "kill -9 on Spark, Postgres restarts, poison messages, future timestamps. Each exposed a real bug, now fixed.",
+        lead: "What went wrong.",
+        rest: "Killing Spark mid-stream lost events without any error. Replaying from Kafka with idempotent writes fixed it, and a reconciliation check now catches any gap.",
       },
     ],
-    outcome: { value: "10/10", label: "correctness checks pass on every run" },
+    outcome: { value: "1,612", label: "events stored once each, with 20 duplicates dropped" },
     repo: "https://github.com/sam-ayyy15/realtime-inventory-sync-engine",
   },
   {
     name: "Flight Data ETL",
-    tagline: "Batch ETL · OpenSky API → Airflow → DuckDB",
+    tagline: "Airflow · Python · DuckDB · Docker",
     did: [
       {
-        lead: "Scheduled the ingestion:",
-        rest: "a 4-task Airflow DAG pulls live ADS-B aircraft data from the OpenSky API.",
+        lead: "The problem.",
+        rest: "I wanted a scheduled pipeline against a live API, where the data is different every run and sometimes doesn't arrive at all.",
       },
       {
-        lead: "Layered Bronze → Silver → Gold:",
-        rest: "raw JSON is kept untouched, so any stage can be replayed without re-fetching.",
+        lead: "What I built.",
+        rest: "A four-step Airflow DAG: save the raw response, clean it, compute KPIs, load them into DuckDB. Each step writes its own file, so any step can be rerun on old data.",
       },
       {
-        lead: "Kept the KPIs honest:",
-        rest: "incomplete rows are dropped, not default-filled, and a failed API call never fails the DAG.",
+        lead: "What I'd change.",
+        rest: "Each step reads the newest file from the step before, which could pick up the wrong file if two runs overlapped. Passing the file path between tasks would fix that.",
       },
     ],
-    outcome: { value: "15", label: "minutes between fresh batches, all in Docker" },
+    outcome: { value: "15", label: "minutes between runs, all in Docker" },
     repo: "https://github.com/sam-ayyy15/realtime-flight-data-pipeline",
   },
   {
     name: "ERP + CRM Warehouse",
-    tagline: "Data warehousing · two source systems → SQL Server star schema",
+    tagline: "SQL Server · stored procedures · star schema",
     did: [
       {
-        lead: "Integrated two systems:",
-        rest: "ERP and CRM CSV extracts loaded into Bronze tables with stored procedures.",
+        lead: "The problem.",
+        rest: "Sales data split across two systems that describe the same customers and products in different ways.",
       },
       {
-        lead: "Cleansed in Silver:",
-        rest: "latest record per customer, normalised codes, and invalid sales recomputed from quantity × price.",
+        lead: "What I built.",
+        rest: "Bronze, Silver and Gold layers in SQL Server, loaded by stored procedures and ending in a star schema, with a data catalog for anyone querying it.",
       },
       {
-        lead: "Modeled for reporting:",
-        rest: "a Gold star schema of fact and dimension views, with a documented data catalog.",
+        lead: "What I'd change.",
+        rest: "It only keeps the latest load. Adding slowly changing dimensions would let reports see how a customer's details changed over time.",
       },
     ],
-    outcome: { value: "6", label: "source tables merged into one star schema" },
+    outcome: { value: "6", label: "source tables joined into one star schema" },
     repo: "https://github.com/sam-ayyy15/Data_Warehouse_Prototype",
   },
 ];
@@ -82,8 +82,8 @@ const extras = [
   "Top 5 · HackToFuture 3.0",
 ];
 
-const marqueeA = ["Databricks", "PySpark", "Apache Airflow", "Kafka", "Redpanda", "dbt", "Delta Lake", "AWS S3", "Docker"];
-const marqueeB = ["PostgreSQL", "SQL Server", "DuckDB", "Redis", "Power BI", "DAX", "Pandas", "scikit-learn", "FastAPI"];
+const marqueeA = ["Databricks", "PySpark", "Apache Airflow", "Kafka", "Redpanda", "Spark Streaming", "Delta Lake", "Docker"];
+const marqueeB = ["PostgreSQL", "MySQL", "SQL Server", "DuckDB", "Redis", "Power BI", "DAX", "Pandas", "FastAPI"];
 
 const Row = ({ items, reverse }: { items: string[]; reverse?: boolean }) => (
   <div className={`impact-marquee-row ${reverse ? "is-reverse" : ""}`} aria-hidden="true">

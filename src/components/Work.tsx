@@ -22,21 +22,20 @@ type Project = {
 };
 
 // Numbers here are only ones the linked repo can reproduce (test runs,
-// seeded replays, the QA log). No throughput or latency claims that were
-// never load-tested.
+// the run report). No throughput or latency claims.
 const projects: Project[] = [
   {
     title: "Inventory Synchronization Engine",
-    category: "Real-time Streaming",
+    category: "Real-time streaming",
     year: "2026",
     summary:
-      "Keeps online-store stock correct across warehouses. Replays a real UK retail trading day through Redpanda, a validator (Avro, business rules, Redis idempotency keys) and Spark Structured Streaming into Postgres, behind a FastAPI service that refuses stale data. Every run is checked against outcomes written down before it.",
-    tools: "Redpanda, Spark Structured Streaming, Redis, PostgreSQL, FastAPI, Docker, GitHub Actions",
-    metrics: ["65 tests in CI", "10/10 run checks pass", "1,612 events, each stored once"],
+      "Stock counts go wrong when the same order arrives twice or a warehouse update shows up late. I replayed one real trading day from a UK online shop (1,618 order lines) through Kafka and Spark Structured Streaming, with a validator in front that rejects bad events and drops duplicates. A small FastAPI service serves the stock levels and returns a 503 when the data is more than two minutes old.",
+    tools: "Redpanda (Kafka), Spark Structured Streaming, Redis, PostgreSQL, FastAPI, Docker, GitHub Actions",
+    metrics: ["65 tests in CI", "1,612 events, none counted twice", "12 bad events caught"],
     decisions: [
-      "Redis idempotency keys before Spark, plus upserts in Postgres, because Spark's foreachBatch is at-least-once",
-      "Topics keyed by warehouse_id, so each warehouse's events stay in order",
-      "5-minute windows with a 2-minute watermark, matching the API's 2-minute freshness gate (503 if stale)",
+      "Spark's foreachBatch can process the same batch twice, so the validator checks a Redis key for every event and Postgres writes are upserts",
+      "Kafka topics are keyed by warehouse, which keeps each warehouse's events in order",
+      "One event dated six hours ahead stalled every window during testing, so the validator now rejects future timestamps",
     ],
     repo: "https://github.com/sam-ayyy15/realtime-inventory-sync-engine",
     diagram: {
@@ -58,13 +57,13 @@ const projects: Project[] = [
     category: "Batch ETL",
     year: "2026",
     summary:
-      "Pulls live ADS-B aircraft positions from the OpenSky API every 15 minutes through a Bronze → Silver → Gold medallion flow and lands country-level KPIs in DuckDB. Each layer writes its own timestamped file, so any stage can be re-run from history.",
+      "An Airflow job that pulls every aircraft currently broadcasting its position from the OpenSky API, every 15 minutes. Each run keeps the raw response, writes a cleaned CSV, then adds one row of KPIs (aircraft in the air, average speed, countries) to DuckDB, so the table builds up into a time series of air traffic.",
     tools: "Apache Airflow, Docker, Python, pandas, DuckDB",
-    metrics: ["15-min schedule", "4-task Airflow DAG", "Replayable layers"],
+    metrics: ["Runs every 15 min", "4-task Airflow DAG", "Runs fully in Docker"],
     decisions: [
-      "Bronze stores the raw API response untouched, so bugs downstream can be replayed without re-fetching",
-      "Rows missing a callsign or country are dropped, not default-filled, to keep KPI counts honest",
-      "An empty or failed API response logs a warning instead of failing the DAG",
+      "The raw API response is saved untouched, so if the cleaning step has a bug I can rerun it on old files instead of calling the API again",
+      "Rows without a callsign or country are dropped. Filling them with placeholders would have inflated the per-country counts",
+      "If the API returns nothing, the task logs a warning and the next run carries on, so one bad response doesn't fail the DAG",
     ],
     repo: "https://github.com/sam-ayyy15/realtime-flight-data-pipeline",
     diagram: {
@@ -82,16 +81,16 @@ const projects: Project[] = [
   },
   {
     title: "ERP + CRM Data Warehouse",
-    category: "Data Warehousing",
+    category: "Data warehousing",
     year: "2026",
     summary:
-      "SQL Server warehouse that merges six CSV extracts from two source systems (ERP and CRM) through Bronze, Silver and Gold layers into a star schema for sales reporting, with a data catalog and naming conventions documented alongside.",
-    tools: "SQL Server, T-SQL, stored procedures, dimensional modeling, draw.io",
+      "A SQL Server warehouse built from six CSV exports, three from a CRM and three from an ERP system. Stored procedures load them as they are into Bronze, clean them in Silver and expose a star schema in Gold for sales reporting. The data catalog and naming conventions are documented in the repo.",
+    tools: "SQL Server, SQL, stored procedures, star schema, draw.io",
     metrics: ["2 source systems", "6 source tables", "Star schema"],
     decisions: [
-      "Silver keeps only the latest record per customer and normalises codes (gender, marital status, country)",
-      "Invalid sales and price values are recomputed from quantity × price instead of being dropped",
-      "Gold is a set of views with surrogate keys, so the star schema always reflects the latest Silver load",
+      "Customers appear more than once in the CRM export, so Silver keeps the latest record for each one and maps codes like gender and country to readable values",
+      "When a sales amount is missing or doesn't match quantity × price, Silver recalculates it so the order still counts",
+      "Gold is a set of views over Silver, so reports always see the latest load without a separate refresh step",
     ],
     repo: "https://github.com/sam-ayyy15/Data_Warehouse_Prototype",
     diagram: {
@@ -111,12 +110,12 @@ const projects: Project[] = [
     category: "Supporting · Analytics & BI",
     year: "2024",
     summary:
-      "Power BI dashboard over a PostgreSQL backend for a quick-commerce sales dataset: revenue, product, customer and transaction views, with the SQL analysis behind each page in the repo.",
+      "A Power BI report on a quick-commerce sales dataset stored in PostgreSQL. I did the cleaning and aggregation in SQL first, then built five pages: an overview plus sales, products, customers and transactions. The SQL and the .pbix file are both in the repo.",
     tools: "Power BI, PostgreSQL, SQL, DAX",
     metrics: ["5 report pages", "SQL + .pbix in repo"],
     decisions: [
-      "Cleaning and aggregation done in SQL, so the dashboard only visualises",
-      "One page per question: sales, products, customers, transactions",
+      "Cleaning and aggregation happen in SQL, so the report only has to display results",
+      "Each page answers one question, such as which products sell best or how often customers order",
     ],
     repo: "https://github.com/sam-ayyy15/zepto-SQL-data-analysis-project",
     image: "/images/zepto.webp",

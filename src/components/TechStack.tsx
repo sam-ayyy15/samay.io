@@ -17,15 +17,13 @@ const imageUrls = [
   "/images/python.webp",
   "/images/power_bi.webp",
   "/images/mysql.webp",
-  "/images/r.webp",
-  "/images/ml.webp",
 ];
 
 // Tools from the resume without a logo asset: drawn once into a canvas
 // (no network requests), in the cherry / porcelain palette.
 const labelTools = [
-  "PySpark", "Airflow", "Kafka", "Databricks", "dbt",
-  "AWS", "Docker", "Postgres", "DuckDB", "SQL",
+  "PySpark", "Airflow", "Kafka", "Databricks", "Docker",
+  "Postgres", "DuckDB", "SQL", "Redis", "FastAPI", "Pandas", "Delta Lake",
 ];
 function makeLabelTexture(text: string, cherry: boolean) {
   const c = document.createElement("canvas");

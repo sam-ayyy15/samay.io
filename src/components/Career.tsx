@@ -36,7 +36,7 @@ const timeline: Entry[] = [
     role: "Google Data Analytics Professional Certificate",
     place: "Google · Coursera",
     year: "2024",
-    text: "8-course program covering data cleaning, SQL, R, Tableau and visualization, with hands-on dashboards and case studies.",
+    text: "8-course program covering data cleaning, SQL, spreadsheets, Tableau and visualization, with hands-on dashboards and case studies.",
   },
   {
     kind: "Internship",

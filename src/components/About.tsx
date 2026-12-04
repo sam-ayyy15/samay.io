@@ -1,16 +1,14 @@
 import "./styles/About.css";
 
-// Scannable highlights: recruiters skim, so the numbers get their own callouts
-// instead of being buried in a paragraph.
 // Only figures the linked repos (or transcripts) back up.
 const stats = [
-  { value: "3", label: "end-to-end pipelines on GitHub" },
-  { value: "65", label: "automated tests in CI" },
-  { value: "2", label: "IEEE publications" },
-  { value: "9.23", label: "CGPA, B.E. CSE" },
+  { value: "3", label: "pipeline projects on GitHub" },
+  { value: "65", label: "tests in the streaming project" },
+  { value: "2", label: "IEEE papers" },
+  { value: "9.23", label: "CGPA, B.E. Computer Science" },
 ];
 
-const stack = ["Databricks", "PySpark", "Airflow", "Kafka / Redpanda", "AWS"];
+const stack = ["Python", "SQL", "PySpark", "Airflow", "Kafka", "Databricks"];
 
 const About = () => {
   return (
@@ -19,15 +17,16 @@ const About = () => {
         <h3 className="title">About Me</h3>
 
         <p className="para about-lead">
-          I build data pipelines people can <span>trust</span>.
+          Hi, I'm Samay. I build <span>data pipelines</span>.
         </p>
 
         <p className="about-body">
-          Computer Science engineer (B.E. 2022 – 2026) and Data Engineer intern. I build
-          batch and streaming pipelines, from 15-minute Airflow ETL to Kafka +
-          Spark streaming, and I care most about the unglamorous parts:
-          idempotency, data quality checks, and what happens when something
-          fails halfway through.
+          I finished my B.E. in Computer Science in 2026 and spent five months
+          as a data engineering intern at Glowlogics, working on Databricks
+          pipelines for two companies that had just merged. On my own I've built
+          a streaming pipeline with Kafka and Spark, a scheduled ETL job on
+          Airflow and a SQL Server warehouse, each with a README that shows how
+          to run it. I'm looking for my first full-time data engineering role.
         </p>
 
         <ul className="about-stats">

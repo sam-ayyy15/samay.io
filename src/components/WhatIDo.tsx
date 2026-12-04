@@ -96,9 +96,8 @@ const WhatIDo = () => {
                 <div className="what-tags">PySpark</div>
                 <div className="what-tags">Airflow</div>
                 <div className="what-tags">Kafka / Redpanda</div>
-                <div className="what-tags">dbt</div>
+                <div className="what-tags">Spark Streaming</div>
                 <div className="what-tags">Delta Lake</div>
-                <div className="what-tags">AWS S3 / EC2</div>
                 <div className="what-tags">Docker</div>
               </div>
               <div className="what-arrow"></div>
@@ -127,8 +126,7 @@ const WhatIDo = () => {
               <h4>Tools I use for data analytics</h4>
               <p>
                 SQL, BI and Python tools I use to model, explore and present the
-                data my pipelines produce: star schemas, KPI dashboards and quick
-                ML experiments.
+                data my pipelines produce, mostly star schemas and KPI dashboards.
               </p>
               <h5>Skillset & tools</h5>
               <div className="what-content-flex">
@@ -137,8 +135,7 @@ const WhatIDo = () => {
                 <div className="what-tags">DAX</div>
                 <div className="what-tags">Dimensional Modeling</div>
                 <div className="what-tags">Pandas</div>
-                <div className="what-tags">scikit-learn</div>
-                <div className="what-tags">NLP</div>
+                <div className="what-tags">MySQL</div>
               </div>
               <div className="what-arrow"></div>
             </div>
