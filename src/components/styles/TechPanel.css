@@ -586,7 +586,12 @@
 .tp-band {
   position: relative;
   z-index: 1;
-  margin: 0 -8vw 16px;
+  /* Full-bleed whatever the screen width: sized from the viewport, not the
+     page column (which stops at 1500px), plus 80px of overhang each side so
+     the slanted ends always run off-screen. */
+  width: calc(100vw + 160px);
+  margin: 0 0 16px calc(50% - 50vw - 80px);
+  flex-shrink: 0;
   height: 56px;
   display: flex;
   align-items: center;
@@ -759,7 +764,7 @@
     color: #fff;
   }
   .tp-band {
-    margin: 36px -30px 0;
+    margin: 36px 0 0 calc(50% - 50vw - 80px);
     height: 52px;
     transform: rotate(-2deg);
     animation-name: tp-band-m;
