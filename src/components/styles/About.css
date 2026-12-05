@@ -49,6 +49,17 @@
   color: var(--mutedColor);
   margin: 0 0 28px;
   max-width: 560px;
+  /* hyphenation (lang="en" on <html>) keeps justified word spacing even */
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Justified from tablet width up. On phones the line is too short (~38
+   characters) and justifying opens wide gaps between words. */
+@media only screen and (min-width: 600px) {
+  .about-body {
+    text-align: justify;
+  }
 }
 
 /* Stat callouts */

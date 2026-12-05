@@ -21,12 +21,14 @@ const About = () => {
         </p>
 
         <p className="about-body">
-          I finished my B.E. in Computer Science in 2026 and spent five months
-          as a data engineering intern at Glowlogics, working on Databricks
-          pipelines for two companies that had just merged. On my own I've built
-          a streaming pipeline with Kafka and Spark, a scheduled ETL job on
-          Airflow and a SQL Server warehouse, each with a README that shows how
-          to run it. I'm looking for my first full-time data engineering role.
+          I got into data by wondering how the apps I use every day keep their
+          numbers right: how a delivery app knows what's in stock, or how a bank
+          balance never drifts. Following that question is what led me to data
+          engineering. The part I enjoy most is the debugging, tracing a number
+          that looks wrong back through each step until I find where it changed.
+          Away from work, I'm usually gaming or reading engineering blogs and
+          tech write-ups. I'm now looking for my first full-time data
+          engineering role.
         </p>
 
         <ul className="about-stats">
