@@ -45,7 +45,8 @@ const setLighting = (scene: THREE.Scene) => {
       ease: ease,
     });
     gsap.to(".character-rim", {
-      y: "55%",
+      // rises from below into place behind the head and shoulders
+      y: "-48%",
       opacity: 1,
       delay: 0.2,
       duration: 2,
