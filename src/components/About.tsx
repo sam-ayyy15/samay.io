@@ -17,7 +17,10 @@ const About = () => {
         <h3 className="title">About Me</h3>
 
         <p className="para about-lead">
-          Hi, I'm Samay. I build <span>data pipelines</span>.
+          Hi, I'm Samay.{" "}
+          <span className="about-lead-line">
+            I build <span>data pipelines</span>.
+          </span>
         </p>
 
         <p className="about-body">
