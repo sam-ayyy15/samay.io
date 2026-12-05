@@ -111,31 +111,50 @@ const Impact = () => {
     );
     io.observe(root);
 
-    // The menu (top) and the social icons / resume link (bottom) are fixed
-    // and dark; flip them to light while this dark section is under them.
-    // Checked against the lines they sit on, once per animation frame and
-    // only while the section is near the screen (one rect read, no writes
-    // unless the state changes).
+    // The fixed social icons and resume link are dark. Each one turns light
+    // on its own while this dark section is behind its centre, so nothing
+    // is half-switched. The menu sits on its own fade, so the fade and the
+    // menu switch together (body.noir-top) when the section reaches the
+    // menu's centre. Positions are measured on resize (they're fixed);
+    // each frame reads only the section's rect, and only while it is near
+    // the screen.
     const body = document.body;
+    type Target = { el: Element; y: number; on: boolean };
+    let targets: Target[] = [];
+    let headerY = 50;
+    let fadeOn = false;
+    const measure = () => {
+      const els = document.querySelectorAll(
+        ".social-icons span, .resume-button"
+      );
+      targets = [...els]
+        .map((el) => ({ el, r: el.getBoundingClientRect(), on: el.classList.contains("on-noir") }))
+        .filter((t) => t.r.width > 0 && t.r.height > 0)
+        .map(({ el, r, on }) => ({ el, y: r.top + r.height / 2, on }));
+      const h = document.querySelector(".header")?.getBoundingClientRect();
+      if (h) headerY = h.top + h.height / 2;
+    };
+    measure();
+    window.addEventListener("resize", measure);
     let raf = 0;
-    let wasTop = false;
-    let wasBottom = false;
     const check = () => {
       raf = requestAnimationFrame(check);
-      if (!root.classList.contains("is-inview") && !wasTop && !wasBottom) return;
+      if (!root.classList.contains("is-inview") && !fadeOn && !targets.some((t) => t.on)) return;
       const r = root.getBoundingClientRect();
-      const topLine = 50; // menu links
-      const bottomLine = window.innerHeight - 80; // social icons + resume
-      const isTop = r.top < topLine && r.bottom > topLine;
-      const isBottom = r.top < bottomLine && r.bottom > bottomLine;
-      if (isTop !== wasTop) body.classList.toggle("noir-top", (wasTop = isTop));
-      if (isBottom !== wasBottom) body.classList.toggle("noir-bottom", (wasBottom = isBottom));
+      for (const t of targets) {
+        const inside = r.top < t.y && r.bottom > t.y;
+        if (inside !== t.on) t.el.classList.toggle("on-noir", (t.on = inside));
+      }
+      const fade = r.top < headerY && r.bottom > headerY;
+      if (fade !== fadeOn) body.classList.toggle("noir-top", (fadeOn = fade));
     };
     raf = requestAnimationFrame(check);
     return () => {
       io.disconnect();
       cancelAnimationFrame(raf);
-      body.classList.remove("noir-top", "noir-bottom");
+      window.removeEventListener("resize", measure);
+      body.classList.remove("noir-top");
+      targets.forEach((t) => t.el.classList.remove("on-noir"));
     };
   }, []);
 

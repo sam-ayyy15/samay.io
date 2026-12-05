@@ -383,27 +383,44 @@ h2.landing-role {
   }
 }
 
-/* ── fixed header / icons while the dark #impact section is under them
-   (body classes set in Impact.tsx) ── */
+/* ── fixed header / icons over the dark #impact section ──
+   Impact.tsx sets body.noir-top while the section is behind the menu (the
+   menu and its fade switch together), and .on-noir on each bottom icon /
+   resume link while the section is behind that item's centre. */
 .header ul li,
-.social-icons,
+.navbar-title span,
+.social-icons span,
 .resume-button {
-  transition: color 0.35s ease;
+  transition: color 0.3s ease, background-color 0.3s ease;
 }
-/* the cream fade (::before) and a dark one (::after) cross-fade, so the
-   two never stack into a grey smear */
+body.noir-top .header ul li,
+.social-icons span.on-noir {
+  color: var(--onNoir);
+}
+/* the logo dot carries an inline colour */
+body.noir-top .navbar-title span {
+  color: var(--onNoir) !important;
+}
+.resume-button.on-noir {
+  color: rgba(247, 238, 240, 0.72);
+}
+
+/* The fade behind the menu is solid down past the links (it was solid
+   only for the top ~40px, so text behind showed through the links).
+   Cream (::before) and dark (::after) cross-fade so they never stack
+   into a grey smear. */
 .nav-fade::before,
 .nav-fade::after {
   content: "";
   position: absolute;
   inset: 0;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.3s ease;
 }
 .nav-fade::before {
-  background-image: linear-gradient(0deg, transparent, var(--backgroundColor) 70%);
+  background-image: linear-gradient(0deg, transparent, var(--backgroundColor) 50%);
 }
 .nav-fade::after {
-  background-image: linear-gradient(0deg, transparent, var(--noirColor) 70%);
+  background-image: linear-gradient(0deg, transparent, var(--noirColor) 50%);
   opacity: 0;
 }
 body.noir-top .nav-fade::before {
@@ -412,12 +429,26 @@ body.noir-top .nav-fade::before {
 body.noir-top .nav-fade::after {
   opacity: 1;
 }
-body.noir-top .header ul li {
-  color: var(--onNoir);
-}
-body.noir-bottom .social-icons {
-  color: var(--onNoir);
-}
-body.noir-bottom .resume-button {
-  color: rgba(247, 238, 240, 0.72);
+
+@media only screen and (max-width: 767px) {
+  /* phone menu is three stacked links (to ~90px) */
+  .nav-fade {
+    height: 150px;
+  }
+  .nav-fade::before {
+    background-image: linear-gradient(0deg, transparent, var(--backgroundColor) 38%);
+  }
+  .nav-fade::after {
+    background-image: linear-gradient(0deg, transparent, var(--noirColor) 38%);
+  }
+  /* the vertical RESUME link sits over the text column on phones: give it
+     a solid backing so it never prints on top of words */
+  .resume-button {
+    background: var(--backgroundColor);
+    padding: 6px 10px;
+    border-radius: 20px;
+  }
+  .resume-button.on-noir {
+    background: var(--noirColor);
+  }
 }
