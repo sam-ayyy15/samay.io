@@ -13,7 +13,7 @@ export function loadEnvMap(): Promise<THREE.DataTexture | null> {
   if (!envPromise) {
     envPromise = new Promise((resolve) => {
       new RGBELoader().load(
-        "/models/char_enviorment.hdr?v=2",
+        "/models/char_enviorment.hdr?v=3",
         (texture) => {
           texture.mapping = THREE.EquirectangularReflectionMapping;
           resolve(texture);

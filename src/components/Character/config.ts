@@ -51,14 +51,24 @@ export type CharacterConfig = {
 
 const config: CharacterConfig = {
   parts: {
-    BODYSHIRT: { color: "#C2032A", roughness: 0.85, sheen: 0.6, sheenColor: "#ff6b81" },
+    // Sweater: deep crimson with real fabric shading. The sheen is a lighter
+    // warm red (was pink), so folds read as cloth instead of a flat cut-out.
+    BODYSHIRT: { color: "#B8072C", roughness: 0.72, sheen: 0.45, sheenColor: "#ff8f8f" },
     Pant: { color: "#1A0E12", roughness: 0.9 },
-    CAP001: { color: "#1A0E12", roughness: 0.95, clearcoat: 0 }, // crown
-    CAP002: { color: "#C2032A", roughness: 0.5, clearcoat: 0.4 }, // brim
-    Shoe: { color: "#F6F1F1", roughness: 0.6 },
+    // Cap: warm-white crown, crimson brim. The model's cap/shoe material was
+    // 64% metal, which rendered the crown as a black hole and tinted the
+    // brim magenta and the shoes mauve; metalness 0 makes them read as fabric.
+    CAP001: { color: "#F4EEEC", roughness: 0.85, metalness: 0, clearcoat: 0 }, // crown
+    CAP002: { color: "#C2032A", roughness: 0.55, metalness: 0, clearcoat: 0.2 }, // brim
+    Shoe: { color: "#F6F1F1", roughness: 0.6, metalness: 0 },
     Sole: { color: "#1A0E12" },
     Hair: { color: "#14090c" },
     Eyebrow: { color: "#14090c" },
+    // Desk scene. The monitor was 100% metal and mirrored the pink lights;
+    // it is now plain white to match the desk. Chair legs were brown wood,
+    // a colour used nowhere else; now the same soft black as the desk legs.
+    Plane010: { color: "#FFFFFF", roughness: 0.5, metalness: 0 }, // monitor body + stand
+    Cube002: { color: "#1A0E12", roughness: 0.6 }, // chair legs
   },
   glasses: {
     enabled: true,

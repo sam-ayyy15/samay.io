@@ -3,14 +3,17 @@ import { loadEnvMap } from "../../utils/envMap";
 import { gsap } from "gsap";
 
 const setLighting = (scene: THREE.Scene) => {
-  // Red rim/key light to match the red & white theme
-  const directionalLight = new THREE.DirectionalLight(0xff2d55, 0);
+  // Rim light from behind in the site's crimson (was a cooler raspberry
+  // pink, which pushed reds towards magenta and whites towards mauve)
+  const directionalLight = new THREE.DirectionalLight(0xff1f3d, 0);
   directionalLight.intensity = 0;
   directionalLight.position.set(-0.47, -0.32, -1);
   // (shadow maps are never enabled on this renderer, so shadow setup was dead weight)
   scene.add(directionalLight);
 
-  const pointLight = new THREE.PointLight(0xff3a5c, 0, 100, 3);
+  // Monitor glow on the face and front: a warm white, so skin, shoes and
+  // the desk keep their real colours
+  const pointLight = new THREE.PointLight(0xfff1e8, 0, 100, 3);
   pointLight.position.set(3, 12, 4);
   scene.add(pointLight);
 
