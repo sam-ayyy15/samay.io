@@ -83,7 +83,7 @@ const extras = [
 ];
 
 const marqueeA = ["Databricks", "PySpark", "Apache Airflow", "Kafka", "Redpanda", "Spark Streaming", "Delta Lake", "Docker"];
-const marqueeB = ["PostgreSQL", "MySQL", "SQL Server", "DuckDB", "Redis", "Power BI", "DAX", "Pandas", "FastAPI"];
+const marqueeB = ["PostgreSQL", "SQL Server", "DuckDB", "Redis", "Power BI", "DAX", "Pandas", "FastAPI"];
 
 const Row = ({ items, reverse }: { items: string[]; reverse?: boolean }) => (
   <div className={`impact-marquee-row ${reverse ? "is-reverse" : ""}`} aria-hidden="true">
@@ -110,7 +110,33 @@ const Impact = () => {
       { rootMargin: "100px 0px" }
     );
     io.observe(root);
-    return () => io.disconnect();
+
+    // The menu (top) and the social icons / resume link (bottom) are fixed
+    // and dark; flip them to light while this dark section is under them.
+    // Checked against the lines they sit on, once per animation frame and
+    // only while the section is near the screen (one rect read, no writes
+    // unless the state changes).
+    const body = document.body;
+    let raf = 0;
+    let wasTop = false;
+    let wasBottom = false;
+    const check = () => {
+      raf = requestAnimationFrame(check);
+      if (!root.classList.contains("is-inview") && !wasTop && !wasBottom) return;
+      const r = root.getBoundingClientRect();
+      const topLine = 50; // menu links
+      const bottomLine = window.innerHeight - 80; // social icons + resume
+      const isTop = r.top < topLine && r.bottom > topLine;
+      const isBottom = r.top < bottomLine && r.bottom > bottomLine;
+      if (isTop !== wasTop) body.classList.toggle("noir-top", (wasTop = isTop));
+      if (isBottom !== wasBottom) body.classList.toggle("noir-bottom", (wasBottom = isBottom));
+    };
+    raf = requestAnimationFrame(check);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+      body.classList.remove("noir-top", "noir-bottom");
+    };
   }, []);
 
   return (

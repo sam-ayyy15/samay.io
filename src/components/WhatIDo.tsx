@@ -135,7 +135,6 @@ const WhatIDo = () => {
                 <div className="what-tags">DAX</div>
                 <div className="what-tags">Dimensional Modeling</div>
                 <div className="what-tags">Pandas</div>
-                <div className="what-tags">MySQL</div>
               </div>
               <div className="what-arrow"></div>
             </div>
